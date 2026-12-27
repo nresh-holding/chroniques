@@ -11,18 +11,21 @@ class UserDao extends DatabaseAccessor<AppDatabase>
   
   UserDao(super.db);
 
-  Future<int> createUser({
+  Future<String> createUser({
     required String fullname
   }) async {
     try {
-      return await into(users).insert(
+      final id = Uuid().v4();
+      await into(users).insert(
         UsersCompanion.insert(
-          id: Uuid().v4(),
+          id: id,
           fullname: fullname
         ),
       );
+
+      return id;
     } catch (e) {
-      return -1;
+      return '';
     }
   }
 
